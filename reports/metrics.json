@@ -1,0 +1,42 @@
+{
+  "test_complaints": 26250,
+  "train_complaints": 95320,
+  "department_accuracy": 0.8081,
+  "department_macro_f1": 0.8083,
+  "auto_route": {
+    "0.0": {
+      "share": 1.0,
+      "accuracy": 0.8081
+    },
+    "0.5": {
+      "share": 0.9133,
+      "accuracy": 0.8451
+    },
+    "0.6": {
+      "share": 0.8398,
+      "accuracy": 0.8689
+    },
+    "0.7": {
+      "share": 0.7621,
+      "accuracy": 0.8922
+    },
+    "0.8": {
+      "share": 0.6681,
+      "accuracy": 0.9142
+    },
+    "0.9": {
+      "share": 0.5286,
+      "accuracy": 0.9408
+    }
+  },
+  "fraud_pr_auc": 0.5199,
+  "fraud_base_rate": 0.1207,
+  "fraud_threshold": 0.8,
+  "fraud_precision_at_threshold": 0.5344,
+  "fraud_recall_at_threshold": 0.5021,
+  "urgency_share": {
+    "Low": 0.55,
+    "Medium": 0.271,
+    "High": 0.179
+  }
+}

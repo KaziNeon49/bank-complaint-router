@@ -1,0 +1,13 @@
+                      precision    recall  f1-score   support
+
+            Accounts      0.692     0.845     0.761      3750
+               Cards      0.794     0.778     0.786      3750
+         Collections      0.807     0.751     0.778      3750
+      Consumer Loans      0.847     0.844     0.846      3750
+    Credit Reporting      0.751     0.858     0.801      3750
+          Home Loans      0.952     0.911     0.931      3750
+Payments & Transfers      0.866     0.670     0.755      3750
+
+            accuracy                          0.808     26250
+           macro avg      0.816     0.808     0.808     26250
+        weighted avg      0.816     0.808     0.808     26250

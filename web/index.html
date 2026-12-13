@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Complaint Router — send every bank complaint to the right team</title>
+<meta name="description" content="Paste a bank customer's complaint: an NLP model trained on 121,570 real complaints picks the department, flags possible fraud and scores urgency, right in your browser." />
+<meta property="og:title" content="Complaint Router — bank complaints, sorted in a second" />
+<meta property="og:description" content="NLP model trained on 121,570 real CFPB complaints: department, fraud flag and urgency, with reasons." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230f1f3a'/><path d='M14 22h22M14 32h30M14 42h16' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/><circle cx='48' cy='42' r='6' fill='%23f59e0b'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><span class="mark"><i></i><i></i><i></i></span>Complaint Router</a>
+  <nav>
+    <a href="#inbox">Inbox demo</a>
+    <a href="#results">How well it works</a>
+    <a href="https://github.com/KaziNeon49/bank-complaint-router" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">NLP · trained on 121,570 real bank complaints</p>
+    <h1>Every complaint,<br /><span>to the right team.</span></h1>
+    <p class="lead">Paste what a customer wrote. The model picks the department, flags possible fraud and tells you how urgent it is, with the reasons. It runs entirely in your browser.</p>
+  </section>
+
+  <!-- ============ ANALYZER ============ -->
+  <section class="analyzer" id="try">
+    <div class="input-card">
+      <div class="card-head">
+        <h2>Customer complaint</h2>
+        <span class="muted small" id="charCount">0 words</span>
+      </div>
+      <textarea id="text" rows="10" placeholder="e.g. Someone used my debit card in another state. I never made these charges and now my account is overdrawn…"></textarea>
+      <p class="label">Try an example</p>
+      <div class="examples" id="examples"></div>
+      <button class="primary" id="routeBtn" type="button">Route this complaint</button>
+      <p class="fine">English only (the training data is from US banks). Nothing you type leaves this page.</p>
+    </div>
+
+    <div class="result-card" id="result">
+      <div class="empty-state">
+        <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 16 3 3 4-5"/></svg></div>
+        <p>Paste a complaint or pick an example.<br />The decision appears here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INBOX ============ -->
+  <section class="inbox" id="inbox">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Inbox demo</p>
+        <h2>60 real complaints, sorted in a second</h2>
+        <p class="muted">Complaints from 2023–24 that the model never saw in training, from the public CFPB database. High urgency first.</p>
+      </div>
+      <button class="ghost" id="loadInbox" type="button">Sort the inbox</button>
+    </div>
+    <div class="inbox-stats hidden" id="inboxStats"></div>
+    <div class="filters hidden" id="filters"></div>
+    <div class="table-wrap hidden" id="tableWrap">
+      <table>
+        <thead><tr><th>Urgency</th><th>Routed to</th><th>Fraud</th><th>Complaint</th><th class="hide-sm">Filed with</th></tr></thead>
+        <tbody id="inboxRows"></tbody>
+      </table>
+    </div>
+    <button class="ghost small hidden" id="inboxCsv" type="button">Download the sorted inbox (CSV)</button>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="results" id="results">
+    <p class="eyebrow">How well it works</p>
+    <h2>Tested on complaints from a later year</h2>
+    <p class="muted">The model learned from 2015–2022 complaints and was tested on 2023–2024 complaints it had never seen.</p>
+    <div class="stats" id="stats"></div>
+    <div class="charts">
+      <figure><img src="img/03_auto_routing.png" alt="Share of complaints routed automatically vs accuracy" loading="lazy" /><figcaption>Auto-route only when confident: fewer complaints, much higher accuracy.</figcaption></figure>
+      <figure><img src="img/02_confusion.png" alt="Confusion matrix by department" loading="lazy" /><figcaption>Biggest mix-up: 1 in 4 transfer complaints went to Accounts, because Zelle and wire problems are often filed as account problems. Next: Collections → Credit Reporting (15%).</figcaption></figure>
+    </div>
+    <div class="how">
+      <div><b>1 · Read</b><span>Clean the text, split it into words and word pairs (TF-IDF, 20,000 terms).</span></div>
+      <div><b>2 · Route</b><span>Logistic regression picks one of 7 departments, with a confidence.</span></div>
+      <div><b>3 · Flag fraud</b><span>A second model trained on fraud, scam and unauthorised-activity complaints.</span></div>
+      <div><b>4 · Score urgency</b><span>Transparent rules: money lost, locked out, foreclosure, legal threat, vulnerable customer, repeat contact, anger.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Data: <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/" target="_blank" rel="noopener">CFPB Consumer Complaint Database</a> (public domain). A portfolio project, not a product of any bank.</p>
+  <p>Built by <a href="https://kazi-rashadul-haque.netlify.app" target="_blank" rel="noopener">Kazi Rashadul Haque</a> · <a href="https://github.com/KaziNeon49/bank-complaint-router" target="_blank" rel="noopener">Source code</a></p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
